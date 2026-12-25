@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b2a">
+  <meta name="description" content="Find a time that works for everyone. A local-first, shareable group scheduling board.">
+  <title>Overlap Atlas — Find your common time</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Overlap Atlas home"><img src="mark.svg" alt="" width="36" height="36"><span>Overlap <b>Atlas</b></span></a>
+    <div class="top-actions"><button id="helpBtn" class="ghost">How it works <span aria-hidden="true">↗</span></button><button id="newBtn" class="primary"><span aria-hidden="true">＋</span> New poll</button></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><div class="eyebrow"><span class="dot"></span> GROUP SCHEDULING TOOL</div><h1>Find your <em>common time.</em></h1><p>Map everyone’s availability and turn a scheduling headache into a clear plan.</p></div>
+      <div class="compass" aria-hidden="true"><svg viewBox="0 0 180 115" fill="none"><ellipse cx="90" cy="57" rx="70" ry="37" transform="rotate(-20 90 57)"/><ellipse cx="90" cy="57" rx="57" ry="29" transform="rotate(-20 90 57)"/><ellipse cx="90" cy="57" rx="43" ry="21" transform="rotate(-20 90 57)"/><path d="M19 79 157 32M63 10l53 95M90 8v98M27 45l125 25"/><circle cx="90" cy="57" r="7"/></svg><span>FIG. 01 / TIME MAP</span></div>
+    </section>
+    <section class="board" aria-labelledby="pollTitle">
+      <div class="board-head"><div><div class="kicker" id="pollKind">SAMPLE POLL</div><h2 id="pollTitle">Studio planning session</h2><p id="pollMeta"></p></div><button id="shareBtn" class="outline"><span aria-hidden="true">↗</span> Share poll</button></div>
+      <div class="board-body">
+        <div class="map-area"><div class="map-heading"><div><div class="kicker">AVAILABILITY MAP</div><h3>Time overlap</h3></div><div class="legend"><span>Less</span><i></i><span>More</span></div></div>
+          <div class="grid-wrap" id="gridWrap"><div id="grid" class="time-grid"></div></div>
+          <p class="hint" id="gridHint">Select a time to inspect who is available.</p>
+        </div>
+        <aside class="insights"><div class="kicker">THE SHORTLIST</div><h3>Best windows</h3><p class="muted">Ranked by group availability.</p><div id="ranking"></div><div id="selection" class="selection" aria-live="polite"></div></aside>
+      </div>
+      <div class="board-foot"><div><strong id="peopleCount"></strong><span class="muted" id="peopleNames"></span></div><button id="respondBtn" class="primary">Add availability <span aria-hidden="true">→</span></button></div>
+    </section>
+    <section class="library"><div><div class="kicker">YOUR WORKSPACE</div><h2>Saved polls</h2></div><div class="library-actions"><button id="importBtn" class="outline">Import response</button><button id="exportBtn" class="outline">Export poll</button></div><div id="saved" class="saved"></div></section>
+    <footer><span>Overlap Atlas</span><span>Local-first · Your browser stores your polls</span></footer>
+  </main>
+  <dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="closeBtn" class="ghost" aria-label="Close dialog">✕</button></div><div id="modalBody"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
